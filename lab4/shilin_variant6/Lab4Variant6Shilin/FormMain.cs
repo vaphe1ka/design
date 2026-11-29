@@ -10,6 +10,10 @@ namespace Lab4Variant6Shilin
         // При пакетном изменении строк откладываем синхронизацию полей ввода.
         private bool _changingRows;
 
+        // Запоминаем выбранную запись, чтобы восстановить выделение при попытке его снять.
+        private DataGridViewRow _lastSelectedSong;
+        private bool _selectionRestorePending;
+
         public FormMain()
         {
             InitializeComponent();
@@ -62,6 +66,7 @@ namespace Lab4Variant6Shilin
         private void SyncEditorWithSelection()
         {
             DataGridViewRow row = SelectedSong();
+            _lastSelectedSong = row;
             TextBoxTitle.Text = row == null ? "" : Convert.ToString(row.Cells["ColumnTitle"].Value);
             TextBoxAuthor.Text = row == null ? "" : Convert.ToString(row.Cells["ColumnAuthor"].Value);
             TextBoxPerformer.Text = row == null ? "" : Convert.ToString(row.Cells["ColumnPerformer"].Value);
@@ -88,8 +93,27 @@ namespace Lab4Variant6Shilin
 
             DataGridViewRow row = GridSongs.Rows[Math.Max(0, Math.Min(index, GridSongs.Rows.Count - 1))];
             GridSongs.CurrentCell = row.Cells[0];
-            GridSongs.ClearSelection();
+            // MultiSelect = false: выделение новой строки снимает выделение старой.
             row.Selected = true;
+        }
+
+        /// <summary>
+        /// Восстанавливает единственное выделение, если в непустой таблице оно было снято.
+        /// </summary>
+        private void EnsureSelectedSong()
+        {
+            if (GridSongs.Rows.Count == 0 || SelectedSong() != null)
+            {
+                return;
+            }
+
+            DataGridViewRow row = _lastSelectedSong;
+            if (row == null || row.DataGridView != GridSongs || row.Index < 0)
+            {
+                row = GridSongs.CurrentRow;
+            }
+
+            SelectSong(row == null ? 0 : row.Index);
         }
 
         /// <summary>
@@ -104,8 +128,16 @@ namespace Lab4Variant6Shilin
             }
             finally
             {
-                _changingRows = false;
-                SyncEditorWithSelection();
+                // Сначала восстанавливаем выделение, затем обновляем поля по итоговой строке.
+                try
+                {
+                    EnsureSelectedSong();
+                }
+                finally
+                {
+                    _changingRows = false;
+                    SyncEditorWithSelection();
+                }
             }
         }
 
@@ -115,10 +147,33 @@ namespace Lab4Variant6Shilin
         private void GridSongs_SelectionChanged(object sender, EventArgs e)
         {
             // Во время пакетных изменений промежуточные выделения игнорируются.
-            if (!_changingRows)
+            if (_changingRows)
             {
-                SyncEditorWithSelection();
+                return;
             }
+
+            if (GridSongs.Rows.Count > 0 && SelectedSong() == null)
+            {
+                // Восстанавливаем выбор после завершения текущего события DataGridView.
+                // Это предотвращает повторный вход в обработчик при смене CurrentCell.
+                if (!_selectionRestorePending && IsHandleCreated && !IsDisposed)
+                {
+                    _selectionRestorePending = true;
+                    BeginInvoke((MethodInvoker)delegate
+                    {
+                        _selectionRestorePending = false;
+                        if (!IsDisposed && !_changingRows &&
+                            GridSongs.Rows.Count > 0 && SelectedSong() == null)
+                        {
+                            ChangeRows(EnsureSelectedSong);
+                        }
+                    });
+                }
+
+                return;
+            }
+
+            SyncEditorWithSelection();
         }
 
         /// <summary>
@@ -165,7 +220,7 @@ namespace Lab4Variant6Shilin
         /// </summary>
         private void DeleteSong_Click(object sender, EventArgs e)
         {
-            // После удаления выбираем следующую строку, а если её нет — предыдущую.
+            // После удаления выбираем предыдущую строку; для первой записи — новую первую.
             DataGridViewRow row = SelectedSong();
             if (row == null || MessageBox.Show(this, "Удалить выбранную песню?",
                 "Подтверждение удаления", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
@@ -178,7 +233,7 @@ namespace Lab4Variant6Shilin
             {
                 int index = row.Index;
                 GridSongs.Rows.Remove(row);
-                SelectSong(index);
+                SelectSong(index - 1);
             });
         }
 
@@ -333,7 +388,11 @@ namespace Lab4Variant6Shilin
                 return;
             }
 
-            ChangeRows(() => GridSongs.Rows.Clear());
+            ChangeRows(() =>
+            {
+                GridSongs.Rows.Clear();
+                TextBoxSearchAuthor.Clear();
+            });
         }
 
         /// <summary>

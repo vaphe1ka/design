@@ -350,8 +350,8 @@ namespace Lab4Variant6Shilin
             this.LabelEditorHint.Name = "LabelEditorHint";
             this.LabelEditorHint.Text = "Выберите строку таблицы, чтобы перенести её данные в поля. Для добавления новой песни заполните поля и нажмите «Добавить».";
             this.LabelEditorHint.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LabelEditorHint.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.LabelEditorHint.TextAlign = System.Drawing.ContentAlignment.TopLeft;
+            this.LabelEditorHint.AutoEllipsis = true;
             this.LabelEditorHint.ForeColor = System.Drawing.SystemColors.GrayText;
             this.LabelEditorHint.Margin = new System.Windows.Forms.Padding(8);
             this.LayoutEditor.Controls.Add(this.LabelEditorHint, 0, 6);
@@ -529,7 +529,7 @@ namespace Lab4Variant6Shilin
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1200, 680);
-            this.MinimumSize = new System.Drawing.Size(1020, 500);
+            this.MinimumSize = new System.Drawing.Size(1020, 560);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.Controls.Add(this.LayoutMain);
             this.MainMenuStrip = this.MenuStripMain;

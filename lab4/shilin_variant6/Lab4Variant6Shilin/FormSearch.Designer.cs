@@ -128,6 +128,7 @@ namespace Lab4Variant6Shilin
             this.LayoutResults.Controls.Add(this.LabelResultInfo, 0, 0);
             this.LayoutResults.Controls.Add(this.GridResults, 0, 1);
             this.LayoutResults.Controls.Add(this.LayoutClose, 0, 2);
+            this.GridResults.SelectionChanged += new System.EventHandler(this.GridResults_SelectionChanged);
             this.AcceptButton = this.ButtonClose;
             this.CancelButton = this.ButtonClose;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
