@@ -232,12 +232,11 @@ namespace Lab4Variant6Shilin
             this.LayoutWorkspace.Margin = new System.Windows.Forms.Padding(0);
             this.LayoutWorkspace.Padding = new System.Windows.Forms.Padding(8);
             this.LayoutWorkspace.ColumnCount = 2;
-            this.LayoutWorkspace.RowCount = 2;
+            this.LayoutWorkspace.RowCount = 1;
             this.LayoutWorkspace.GrowStyle = System.Windows.Forms.TableLayoutPanelGrowStyle.FixedSize;
             this.LayoutWorkspace.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 32F));
             this.LayoutWorkspace.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 68F));
             this.LayoutWorkspace.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.LayoutWorkspace.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
             this.GroupBoxEditor.Name = "GroupBoxEditor";
             this.GroupBoxEditor.Text = "Редактирование записи";
             this.GroupBoxEditor.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -414,10 +413,11 @@ namespace Lab4Variant6Shilin
             this.LayoutTable.Margin = new System.Windows.Forms.Padding(0);
             this.LayoutTable.Padding = new System.Windows.Forms.Padding(0);
             this.LayoutTable.ColumnCount = 1;
-            this.LayoutTable.RowCount = 1;
+            this.LayoutTable.RowCount = 2;
             this.LayoutTable.GrowStyle = System.Windows.Forms.TableLayoutPanelGrowStyle.FixedSize;
             this.LayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.LayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.LayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
             this.GridSongs.Name = "GridSongs";
             this.GridSongs.Dock = System.Windows.Forms.DockStyle.Fill;
             this.GridSongs.Margin = new System.Windows.Forms.Padding(4);
@@ -477,8 +477,8 @@ namespace Lab4Variant6Shilin
             this.LayoutRight.Controls.Add(this.GroupBoxTable, 0, 1);
             this.LayoutFiles.Name = "LayoutFiles";
             this.LayoutFiles.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LayoutFiles.Margin = new System.Windows.Forms.Padding(0);
-            this.LayoutFiles.Padding = new System.Windows.Forms.Padding(4);
+            this.LayoutFiles.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
+            this.LayoutFiles.Padding = new System.Windows.Forms.Padding(0);
             this.LayoutFiles.ColumnCount = 3;
             this.LayoutFiles.RowCount = 1;
             this.LayoutFiles.GrowStyle = System.Windows.Forms.TableLayoutPanelGrowStyle.FixedSize;
@@ -512,8 +512,7 @@ namespace Lab4Variant6Shilin
             this.LayoutFiles.Controls.Add(this.ButtonClear, 2, 0);
             this.LayoutWorkspace.Controls.Add(this.GroupBoxEditor, 0, 0);
             this.LayoutWorkspace.Controls.Add(this.LayoutRight, 1, 0);
-            this.LayoutWorkspace.Controls.Add(this.LayoutFiles, 0, 1);
-            this.LayoutWorkspace.SetColumnSpan(this.LayoutFiles, 2);
+            this.LayoutTable.Controls.Add(this.LayoutFiles, 0, 1);
             this.StatusStripMain.Name = "StatusStripMain";
             this.StatusStripMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.StatusStripMain.Margin = new System.Windows.Forms.Padding(0);
