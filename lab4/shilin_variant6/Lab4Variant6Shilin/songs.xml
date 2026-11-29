@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SongCatalog>
+  <Songs>
+    <Title>Звезда по имени Солнце</Title>
+    <Author>Виктор Цой</Author>
+    <Performer>Кино</Performer>
+    <Genre>Рок</Genre>
+    <Year>1989</Year>
+  </Songs>
+  <Songs>
+    <Title>Группа крови</Title>
+    <Author>Виктор Цой</Author>
+    <Performer>Кино</Performer>
+    <Genre>Рок</Genre>
+    <Year>1988</Year>
+  </Songs>
+  <Songs>
+    <Title>Пачка сигарет</Title>
+    <Author>Виктор Цой</Author>
+    <Performer>Кино</Performer>
+    <Genre>Рок</Genre>
+    <Year>1989</Year>
+  </Songs>
+  <Songs>
+    <Title>Крылья</Title>
+    <Author>Илья Кормильцев, Вячеслав Бутусов</Author>
+    <Performer>Nautilus Pompilius</Performer>
+    <Genre>Рок</Genre>
+    <Year>1996</Year>
+  </Songs>
+</SongCatalog>
