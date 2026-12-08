@@ -1,0 +1,157 @@
+<Window x:Class="Lab5Variant6Shilin.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Лабораторная работа №5 — вариант 6 — Песни — Шилин В.А."
+        Width="1200" Height="680" MinWidth="1020" MinHeight="540"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid x:Name="LayoutMain">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0">
+            <MenuItem Header="_Файл">
+                <MenuItem Header="_Загрузить каталог из XML..." InputGestureText="Ctrl+O"
+                          ToolTip="Загрузить записи в пустую таблицу" Click="LoadXml_Click"/>
+                <MenuItem Header="_Сохранить каталог в XML..." InputGestureText="Ctrl+S"
+                          ToolTip="Записать текущий каталог в файл" Click="SaveXml_Click"/>
+                <Separator/>
+                <MenuItem Header="_Выход" InputGestureText="Ctrl+Q" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Записи">
+                <MenuItem Header="_Добавить песню" InputGestureText="Ctrl+N" Click="AddSong_Click"/>
+                <MenuItem x:Name="MenuItemEdit" Header="_Изменить песню" InputGestureText="Ctrl+E" Click="EditSong_Click"/>
+                <MenuItem x:Name="MenuItemDelete" Header="_Удалить песню" InputGestureText="Ctrl+D" Click="DeleteSong_Click"/>
+                <Separator/>
+                <MenuItem x:Name="MenuItemClear" Header="_Очистить таблицу" InputGestureText="Ctrl+Shift+Del" Click="ClearTable_Click"/>
+            </MenuItem>
+            <MenuItem Header="С_правка">
+                <MenuItem Header="_О программе..." InputGestureText="F1" Click="About_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <ToolBarTray Grid.Row="1" IsLocked="True">
+            <ToolBar>
+                <Button Content="Загрузить XML" ToolTip="Загрузить каталог (Ctrl+O)" Click="LoadXml_Click"/>
+                <Button Content="Сохранить XML" ToolTip="Сохранить каталог (Ctrl+S)" Click="SaveXml_Click"/>
+                <Separator/>
+                <Button Content="Добавить песню" ToolTip="Добавить запись (Ctrl+N)" Click="AddSong_Click"/>
+                <Button x:Name="ToolButtonEdit" Content="Изменить песню" ToolTip="Изменить запись (Ctrl+E)" Click="EditSong_Click"/>
+                <Button x:Name="ToolButtonDelete" Content="Удалить песню" ToolTip="Удалить запись (Ctrl+D)" Click="DeleteSong_Click"/>
+            </ToolBar>
+        </ToolBarTray>
+
+        <Grid x:Name="LayoutWorkspace" Grid.Row="2" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" MinWidth="305"/>
+                <ColumnDefinition Width="2.1*" MinWidth="500"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Панель редактора. Expander содержит только поля, а не кнопки. -->
+            <GroupBox Grid.Column="0" Header="Редактирование записи" Margin="4" Padding="8">
+                <Grid x:Name="LayoutEditor">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Expander x:Name="EditorExpander" Grid.Row="0" Header="Поля записи" IsExpanded="True" Margin="0,0,0,6">
+                        <Grid Margin="0,4,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Grid.Column="0" Content="_Название:" Target="{Binding ElementName=TextBoxTitle}" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox x:Name="TextBoxTitle" Grid.Row="0" Grid.Column="1" Style="{StaticResource EditorTextBoxStyle}"/>
+                            <Label Grid.Row="1" Grid.Column="0" Content="_Автор:" Target="{Binding ElementName=TextBoxAuthor}" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox x:Name="TextBoxAuthor" Grid.Row="1" Grid.Column="1" Style="{StaticResource EditorTextBoxStyle}"/>
+                            <Label Grid.Row="2" Grid.Column="0" Content="_Исполнитель:" Target="{Binding ElementName=TextBoxPerformer}" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox x:Name="TextBoxPerformer" Grid.Row="2" Grid.Column="1" Style="{StaticResource EditorTextBoxStyle}"/>
+                            <Label Grid.Row="3" Grid.Column="0" Content="_Жанр:" Target="{Binding ElementName=TextBoxGenre}" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox x:Name="TextBoxGenre" Grid.Row="3" Grid.Column="1" Style="{StaticResource EditorTextBoxStyle}"/>
+                            <Label Grid.Row="4" Grid.Column="0" Content="_Год выпуска:" Target="{Binding ElementName=TextBoxYear}" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox x:Name="TextBoxYear" Grid.Row="4" Grid.Column="1" Style="{StaticResource EditorTextBoxStyle}"/>
+                        </Grid>
+                    </Expander>
+
+                    <!-- Кнопки остаются видимыми при сворачивании Expander. -->
+                    <Grid x:Name="LayoutEditButtons" Grid.Row="1" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="ButtonAdd" Grid.Column="0" Content="Добавить" Style="{StaticResource ActionButtonStyle}" ToolTip="Добавить песню из полей ввода" Click="AddSong_Click"/>
+                        <Button x:Name="ButtonEdit" Grid.Column="1" Content="Изменить" Style="{StaticResource ActionButtonStyle}" ToolTip="Изменить выделенную запись" Click="EditSong_Click"/>
+                        <Button x:Name="ButtonDelete" Grid.Column="2" Content="Удалить" Style="{StaticResource ActionButtonStyle}" ToolTip="Удалить выделенную запись" Click="DeleteSong_Click"/>
+                    </Grid>
+
+                    <Expander Grid.Row="2" Header="Порядок работы" IsExpanded="False" VerticalAlignment="Top">
+                        <TextBlock TextWrapping="Wrap" Margin="4,8"
+                                   Text="Выберите строку, чтобы увидеть её данные. Для добавления или изменения заполните поля и нажмите соответствующую кнопку. Для загрузки XML сначала очистите таблицу. Очистка не изменяет файл на диске."/>
+                    </Expander>
+                </Grid>
+            </GroupBox>
+
+            <!-- Таблица и все три операции над ней находятся в одной общей рамке. -->
+            <GroupBox Grid.Column="1" Header="Каталог песен" Margin="4" Padding="8">
+                <Grid x:Name="LayoutTable">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- ScrollViewer обеспечивает прокрутку длинного каталога. -->
+                    <ScrollViewer x:Name="TableScrollViewer" Grid.Row="0"
+                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  CanContentScroll="False">
+                        <DataGrid x:Name="GridSongs"
+                                  AutoGenerateColumns="True"
+                                  AutoGeneratingColumn="GridSongs_AutoGeneratingColumn"
+                                  AutoGeneratedColumns="GridSongs_AutoGeneratedColumns"
+                                  IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False"
+                                  CanUserReorderColumns="False" CanUserSortColumns="False"
+                                  SelectionMode="Single" SelectionUnit="FullRow"
+                                  HeadersVisibility="Column" GridLinesVisibility="All"
+                                  ColumnWidth="*" AlternationCount="2"
+                                  AlternatingRowBackground="#F4F6F8"
+                                  HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                                  EnableRowVirtualization="False" EnableColumnVirtualization="False"
+                                  ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                  SelectionChanged="GridSongs_SelectionChanged"/>
+                    </ScrollViewer>
+
+                    <Grid x:Name="LayoutFiles" Grid.Row="1" Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="Загрузить XML..." Style="{StaticResource ActionButtonStyle}" ToolTip="Загрузить каталог из XML" Click="LoadXml_Click"/>
+                        <Button Grid.Column="1" Content="Сохранить как XML..." Style="{StaticResource ActionButtonStyle}" ToolTip="Сохранить текущий каталог в XML" Click="SaveXml_Click"/>
+                        <Button x:Name="ButtonClear" Grid.Column="2" Content="Очистить таблицу" Style="{StaticResource ActionButtonStyle}" ToolTip="Удалить все строки без изменения внешнего файла" Click="ClearTable_Click"/>
+                    </Grid>
+                </Grid>
+            </GroupBox>
+        </Grid>
+
+        <StatusBar Grid.Row="3">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusLabelCount" Text="Количество песен: 0"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
