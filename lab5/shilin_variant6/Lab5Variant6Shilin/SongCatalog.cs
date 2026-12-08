@@ -11,6 +11,7 @@ namespace Lab5Variant6Shilin
     [XmlRoot("SongCatalog")]
     public class SongCatalog
     {
+        /// <summary>Список записей каталога и источник данных таблицы.</summary>
         [XmlElement("Songs")]
         public List<Song> Items { get; set; }
 
