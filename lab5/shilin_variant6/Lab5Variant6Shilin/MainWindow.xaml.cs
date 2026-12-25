@@ -10,6 +10,10 @@ namespace Lab5Variant6Shilin
 {
     public partial class MainWindow : Window
     {
+        // Заголовок информирующих диалогов идентифицирует приложение;
+        // причина сообщения и детали находятся в тексте и значке.
+        private const string InformationDialogTitle = "Каталог песен";
+
         private SongCatalog _catalog = new SongCatalog();
         private Song _lastSelectedSong;
         // Промежуточные события при обновлении источника данных не меняют редактор.
@@ -221,7 +225,7 @@ namespace Lab5Variant6Shilin
                 if (string.IsNullOrWhiteSpace(field.Text))
                 {
                     EditorExpander.IsExpanded = true;
-                    MessageBox.Show(this, "Заполните все поля записи.", "Проверка данных",
+                    MessageBox.Show(this, "Заполните все поля записи.", InformationDialogTitle,
                         MessageBoxButton.OK, MessageBoxImage.Warning);
                     field.Focus();
                     return false;
@@ -233,7 +237,7 @@ namespace Lab5Variant6Shilin
             {
                 EditorExpander.IsExpanded = true;
                 MessageBox.Show(this, "Укажите год выпуска целым числом от 1 до 9999.",
-                    "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    InformationDialogTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
                 TextBoxYear.Focus();
                 return false;
             }
@@ -329,7 +333,7 @@ namespace Lab5Variant6Shilin
             if (_catalog.Items.Count != 0)
             {
                 MessageBox.Show(this, "Таблица непуста. Сначала сохраните нужные данные и очистите таблицу.",
-                    "Загрузка XML", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    InformationDialogTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -361,7 +365,7 @@ namespace Lab5Variant6Shilin
             catch (Exception ex)
             {
                 MessageBox.Show(this, "Не удалось загрузить XML: " + ex.GetBaseException().Message,
-                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    InformationDialogTitle, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -387,13 +391,13 @@ namespace Lab5Variant6Shilin
             try
             {
                 SongXmlStorage.Save(_catalog, dialog.FileName);
-                MessageBox.Show(this, "Каталог успешно сохранён.", "Сохранение XML",
+                MessageBox.Show(this, "Каталог успешно сохранён.", InformationDialogTitle,
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(this, "Не удалось сохранить XML: " + ex.GetBaseException().Message,
-                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    InformationDialogTitle, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -412,7 +416,7 @@ namespace Lab5Variant6Shilin
                 "Лабораторная работа №5 — вариант 6 — Песни.\nШилин В.А.\n\n" +
                 "Каталог песен на WPF.\n" +
                 "Загрузка XML возможна только в пустую таблицу.",
-                "О программе", MessageBoxButton.OK, MessageBoxImage.Information);
+                InformationDialogTitle, MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         // InputGestureText отображает подсказку в меню, а этот обработчик выполняет команды.

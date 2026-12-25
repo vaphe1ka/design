@@ -1,0 +1,63 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Двухуровневый список" Width="450" Height="300"
+        MinWidth="320" MinHeight="220" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <!-- Небольшие векторные изображения. Внешние файлы не нужны. -->
+        <DrawingImage x:Key="FolderImage">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Brush="#E6AD4A"
+                    Geometry="M1,3 L7,3 9,5 15,5 15,13 1,13 Z"/>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <DrawingImage x:Key="SongImage">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Brush="#3869AC"
+                    Geometry="M6,3 L14,1 14,11 A3,2 0 1 1 12,9 L12,4 8,5 8,13 A3,2 0 1 1 6,11 Z"/>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <Style TargetType="Image">
+            <Setter Property="Width" Value="16"/>
+            <Setter Property="Height" Value="16"/>
+            <Setter Property="Margin" Value="4,0,6,0"/>
+        </Style>
+    </Window.Resources>
+    <TreeView Margin="12">
+        <TreeViewItem IsExpanded="True">
+            <TreeViewItem.Header>
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton GroupName="Genres" IsChecked="True"/>
+                    <Image Source="{StaticResource FolderImage}"/>
+                    <TextBlock Text="Электронная музыка"/>
+                </StackPanel>
+            </TreeViewItem.Header>
+            <TreeViewItem>
+                <TreeViewItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton GroupName="Songs" IsChecked="True"/>
+                        <Image Source="{StaticResource SongImage}"/>
+                        <TextBlock Text="Композиция 1"/>
+                    </StackPanel>
+                </TreeViewItem.Header>
+            </TreeViewItem>
+        </TreeViewItem>
+        <TreeViewItem IsExpanded="True">
+            <TreeViewItem.Header>
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton GroupName="Genres"/>
+                    <Image Source="{StaticResource FolderImage}"/>
+                    <TextBlock Text="Инструментальная музыка"/>
+                </StackPanel>
+            </TreeViewItem.Header>
+            <TreeViewItem>
+                <TreeViewItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton GroupName="Songs"/>
+                        <Image Source="{StaticResource SongImage}"/>
+                        <TextBlock Text="Композиция 2"/>
+                    </StackPanel>
+                </TreeViewItem.Header>
+            </TreeViewItem>
+        </TreeViewItem>
+    </TreeView>
+</Window>

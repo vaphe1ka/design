@@ -6,14 +6,16 @@
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13"
         PreviewKeyDown="Window_PreviewKeyDown">
     <Grid x:Name="LayoutMain">
+        <!-- Menu, рабочая область и статусная строка получают доли оставшейся высоты.
+             Строка панели инструментов с кнопками имеет фиксированную высоту. -->
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="6*"/>
+            <RowDefinition Height="36"/>
+            <RowDefinition Height="89*"/>
+            <RowDefinition Height="5*"/>
         </Grid.RowDefinitions>
 
-        <Menu Grid.Row="0">
+        <Menu Grid.Row="0" VerticalAlignment="Center">
             <MenuItem Header="_Файл">
                 <MenuItem Header="_Загрузить каталог из XML..." InputGestureText="Ctrl+O"
                           ToolTip="Загрузить записи в пустую таблицу" Click="LoadXml_Click"/>
@@ -34,7 +36,7 @@
             </MenuItem>
         </Menu>
 
-        <ToolBarTray Grid.Row="1" IsLocked="True">
+        <ToolBarTray Grid.Row="1" IsLocked="True" VerticalAlignment="Center">
             <ToolBar>
                 <Button Content="Загрузить XML" ToolTip="Загрузить каталог (Ctrl+O)" Click="LoadXml_Click"/>
                 <Button Content="Сохранить XML" ToolTip="Сохранить каталог (Ctrl+S)" Click="SaveXml_Click"/>
@@ -49,24 +51,25 @@
 
             <!-- Панель редактора. Expander содержит только поля, а не кнопки. -->
             <GroupBox Grid.Column="0" Header="Редактирование записи" Margin="4" Padding="8">
-                <Grid x:Name="LayoutEditor" VerticalAlignment="Top">
+                <Grid x:Name="LayoutEditor">
+                    <!-- Поля растягиваются; кнопки остаются в собственной строке. -->
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="44"/>
                     </Grid.RowDefinitions>
 
                     <Expander x:Name="EditorExpander" Grid.Row="0" Header="Поля записи" IsExpanded="True" Margin="0,0,0,6">
                         <Grid Margin="0,4,0,0">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="3*"/>
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
                             <Label Grid.Row="0" Grid.Column="0" Content="_Название:" Target="{Binding ElementName=TextBoxTitle}" Style="{StaticResource EditorLabelStyle}"/>
                             <TextBox x:Name="TextBoxTitle" Grid.Row="0" Grid.Column="1" Style="{StaticResource EditorTextBoxStyle}"/>
@@ -99,9 +102,10 @@
             <!-- Таблица и все три операции над ней находятся в одной общей рамке. -->
             <GroupBox Grid.Column="1" Header="Каталог песен" Margin="4" Padding="8">
                 <Grid x:Name="LayoutTable">
+                    <!-- Таблица занимает свободную высоту, строка кнопок фиксирована. -->
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="46"/>
                     </Grid.RowDefinitions>
 
                     <!-- ScrollViewer обеспечивает прокрутку длинного каталога. -->
@@ -139,7 +143,7 @@
             </GroupBox>
         </Grid>
 
-        <StatusBar Grid.Row="3">
+        <StatusBar Grid.Row="3" VerticalAlignment="Center">
             <StatusBarItem>
                 <TextBlock x:Name="StatusLabelCount" Text="Количество песен: 0"/>
             </StatusBarItem>
